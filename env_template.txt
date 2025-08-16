@@ -1,0 +1,33 @@
+# Transcript Summarizer Environment Variables
+# Copy this file to .env and fill in your actual values
+# NEVER commit .env files to version control!
+
+# Required: Your Cohere API key
+# Get this from https://cohere.ai
+COHERE_API_KEY=your_cohere_api_key_here
+
+# Required: Email credentials for sending summaries
+# Use your Gmail address and App Password (not regular password)
+EMAIL_USER=your_email@gmail.com
+EMAIL_PASSWORD=your_app_password_here
+
+# Optional: Email server configuration (defaults to Gmail)
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=587
+
+# Optional: Flask secret key for production (CHANGE THIS!)
+FLASK_SECRET_KEY=your-secret-key-here-change-in-production
+
+# Optional: Environment mode (development/production/testing)
+FLASK_ENV=production
+
+# Optional: Debug mode (False for production)
+FLASK_DEBUG=False
+
+# Optional: Log level (INFO/DEBUG/WARNING/ERROR)
+LOG_LEVEL=INFO
+
+# Optional: Security settings for production
+SESSION_COOKIE_SECURE=True
+SESSION_COOKIE_HTTPONLY=True
+SESSION_COOKIE_SAMESITE=Lax

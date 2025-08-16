@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Summary - Transcript Summarizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .summary-section {
+            margin-bottom: 40px;
+            border: 1px solid #e1e5e9;
+            border-radius: 12px;
+            padding: 25px;
+            background: #fafbfc;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e1e5e9;
+        }
+        
+        .section-title::before {
+            margin-right: 15px;
+            font-size: 2rem;
+        }
+        
+        .summary-title::before {
+            content: '📋';
+        }
+        
+        .edit-title::before {
+            content: '✏️';
+        }
+        
+        .email-title::before {
+            content: '📧';
+        }
+        
+        .summary-display {
+            background: white;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            padding: 25px;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #333;
+            white-space: pre-wrap;
+            min-height: 200px;
+            max-height: 500px;
+            overflow-y: auto;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .summary-textarea {
+            width: 100%;
+            min-height: 350px;
+            padding: 25px;
+            border: 3px solid #4facfe;
+            border-radius: 8px;
+            font-size: 1rem;
+            line-height: 1.7;
+            font-family: inherit;
+            resize: vertical;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .summary-textarea:focus {
+            outline: none;
+            border-color: #3a8bfd;
+            box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        input[type="text"]:focus, input[type="email"]:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .flash-messages {
+            margin-bottom: 25px;
+        }
+        
+        .flash-message {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .flash-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .flash-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .flash-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .help-text {
+            background: #e8f2ff;
+            border-left: 4px solid #4facfe;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+        
+        .help-text strong {
+            color: #4facfe;
+        }
+        
+        .toggle-edit {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .toggle-edit:hover {
+            background: #138496;
+            transform: translateY(-1px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .email-example {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 8px;
+        }
+        
+        .edit-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .edit-status {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .character-count {
+            font-size: 0.8rem;
+            color: #666;
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        .character-count.warning {
+            color: #f39c12;
+        }
+        
+        .character-count.danger {
+            color: #e74c3c;
+        }
+        
+        .auto-save-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #28a745;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        .auto-save-indicator.saving {
+            background: #f39c12;
+        }
+        
+        .auto-save-indicator.error {
+            background: #e74c3c;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .word-count {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .error-boundary {
+            border: 2px solid #e74c3c;
+            background: #fdf2f2;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .error-boundary h3 {
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        
+        .error-boundary p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .error-boundary .btn {
+            background: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Generated Summary</h1>
+            <p>Review, edit, and share your AI-generated summary</p>
+        </div>
+        
+        <div class="content">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for message in messages %}
+                            <div class="flash-message {% if 'Error' in message %}flash-error{% elif 'Warning' in message %}flash-warning{% else %}flash-success{% endif %}">
+                                {% if 'Error' in message %}❌{% elif 'Warning' in message %}⚠️{% else %}✅{% endif %}
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <div class="summary-section">
+                <h2 class="section-title summary-title">AI Generated Summary</h2>
+                <div class="summary-display" id="summary-display">{{ summary }}</div>
+                <div class="word-count">
+                    📊 <span id="word-count">{{ summary.split()|length }}</span> words, 
+                    <span id="char-count">{{ summary|length }}</span> characters
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2 class="section-title edit-title">Edit Summary</h2>
+                
+                <div class="edit-controls">
+                    <button class="toggle-edit" onclick="toggleEdit()" id="edit-toggle">
+                        ✏️ Edit Summary
+                    </button>
+                    <div class="edit-status" id="edit-status">
+                        <span class="auto-save-indicator" id="auto-save-indicator"></span>
+                        <span id="status-text">Ready to edit</span>
+                    </div>
+                </div>
+                
+                <div id="edit-section" class="hidden">
+                    <form id="edit-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="edited-summary">Edit the summary below:</label>
+                            <textarea 
+                                id="edited-summary" 
+                                name="edited-summary" 
+                                class="summary-textarea"
+                                placeholder="Edit your summary here..."
+                                oninput="handleTextInput(this)"
+                                onkeydown="handleKeyDown(event)"
+                            >{{ summary }}</textarea>
+                            <div class="character-count" id="character-count">
+                                Characters: {{ summary|length }} / 5000
+                            </div>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="button" class="btn btn-success" onclick="saveEdits()" id="save-btn">
+                                💾 Save Changes
+                            </button>
+                            <button type="button" class="btn btn-warning" onclick="cancelEdit()" id="cancel-btn">
+                                ❌ Cancel
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="resetToOriginal()" id="reset-btn">
+                                🔄 Reset to Original
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="summary-section">
+                <h2 class="section-title email-title">Share via Email</h2>
+                
+                <form action="{{ url_for('send_email') }}" method="POST" id="email-form">
+                    <div class="form-group">
+                        <label for="summary">Summary to Send:</label>
+                        <textarea 
+                            id="summary" 
+                            name="summary" 
+                            class="summary-textarea"
+                            readonly
+                        >{{ summary }}</textarea>
+                        <div class="help-text">
+                            <strong>Note:</strong> This is the current summary that will be sent. 
+                            Make sure to edit it above if needed before sending.
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipient_emails">Recipient Email Addresses:</label>
+                        <input 
+                            type="text" 
+                            id="recipient_emails" 
+                            name="recipient_emails" 
+                            placeholder="Enter email addresses separated by commas"
+                            required
+                            oninput="validateEmails(this.value)"
+                        >
+                        <div class="email-example">Example: john@example.com, jane@company.com</div>
+                        <div id="email-validation" class="help-text" style="display: none;"></div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-success" id="send-btn">
+                            📧 Send Summary
+                        </button>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                            🏠 Back to Home
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global variables
+        let originalSummary = `{{ summary }}`;
+        let currentSummary = `{{ summary }}`;
+        let isEditing = false;
+        let autoSaveTimer = null;
+        let hasUnsavedChanges = false;
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateWordCount();
+            updateCharacterCount();
+        });
+        
+        // Text input handling
+        function handleTextInput(textarea) {
+            const newText = textarea.value;
+            currentSummary = newText;
+            hasUnsavedChanges = true;
+            
+            updateWordCount();
+            updateCharacterCount();
+            updateAutoSaveStatus('saving');
+            
+            // Clear existing timer
+            if (autoSaveTimer) {
+                clearTimeout(autoSaveTimer);
+            }
+            
+            // Set new timer for auto-save
+            autoSaveTimer = setTimeout(() => {
+                autoSave();
+            }, 2000);
+        }
+        
+        // Handle keyboard shortcuts
+        function handleKeyDown(event) {
+            if (event.ctrlKey || event.metaKey) {
+                switch(event.key) {
+                    case 's':
+                        event.preventDefault();
+                        saveEdits();
+                        break;
+                    case 'z':
+                        if (event.shiftKey) {
+                            event.preventDefault();
+                            resetToOriginal();
+                        }
+                        break;
+                }
+            }
+        }
+        
+        // Toggle edit mode
+        function toggleEdit() {
+            const editSection = document.getElementById('edit-section');
+            const toggleBtn = document.getElementById('edit-toggle');
+            const summaryDisplay = document.getElementById('summary-display');
+            const statusText = document.getElementById('status-text');
+            
+            if (!isEditing) {
+                editSection.classList.remove('hidden');
+                toggleBtn.textContent = '👁️ View Summary';
+                toggleBtn.classList.add('btn-warning');
+                summaryDisplay.style.display = 'none';
+                isEditing = true;
+                statusText.textContent = 'Editing mode - Ctrl+S to save';
+                updateAutoSaveStatus('ready');
+            } else {
+                if (hasUnsavedChanges) {
+                    if (!confirm('You have unsaved changes. Are you sure you want to exit edit mode?')) {
+                        return;
+                    }
+                }
+                editSection.classList.add('hidden');
+                toggleBtn.textContent = '✏️ Edit Summary';
+                toggleBtn.classList.remove('btn-warning');
+                summaryDisplay.style.display = 'block';
+                isEditing = false;
+                statusText.textContent = 'Ready to edit';
+                updateAutoSaveStatus('ready');
+            }
+        }
+        
+        // Save edits
+        function saveEdits() {
+            const editedSummary = document.getElementById('edited-summary').value;
+            const summaryDisplay = document.getElementById('summary-display');
+            const summaryInput = document.getElementById('summary');
+            
+            if (!editedSummary.trim()) {
+                showMessage('Summary cannot be empty!', 'error');
+                return;
+            }
+            
+            // Update the display
+            summaryDisplay.textContent = editedSummary;
+            
+            // Update the hidden input for email form
+            summaryInput.value = editedSummary;
+            
+            // Update current summary
+            currentSummary = editedSummary;
+            hasUnsavedChanges = false;
+            
+            // Hide edit section
+            document.getElementById('edit-section').classList.add('hidden');
+            document.getElementById('edit-toggle').textContent = '✏️ Edit Summary';
+            document.getElementById('edit-toggle').classList.remove('btn-warning');
+            summaryDisplay.style.display = 'block';
+            isEditing = false;
+            
+            // Update status
+            document.getElementById('status-text').textContent = 'Changes saved successfully';
+            updateAutoSaveStatus('saved');
+            
+            // Show success message
+            showMessage('Summary updated successfully!', 'success');
+            
+            // Update counts
+            updateWordCount();
+            updateCharacterCount();
+        }
+        
+        // Cancel edit
+        function cancelEdit() {
+            const editSection = document.getElementById('edit-section');
+            const toggleBtn = document.getElementById('edit-toggle');
+            const summaryDisplay = document.getElementById('summary-display');
+            const editedSummary = document.getElementById('edited-summary');
+            
+            if (hasUnsavedChanges) {
+                if (!confirm('You have unsaved changes. Are you sure you want to cancel?')) {
+                    return;
+                }
+            }
+            
+            // Reset to current summary
+            editedSummary.value = currentSummary;
+            
+            // Hide edit section
+            editSection.classList.add('hidden');
+            toggleBtn.textContent = '✏️ Edit Summary';
+            toggleBtn.classList.remove('btn-warning');
+            summaryDisplay.style.display = 'block';
+            isEditing = false;
+            hasUnsavedChanges = false;
+            
+            // Update status
+            document.getElementById('status-text').textContent = 'Ready to edit';
+            updateAutoSaveStatus('ready');
+        }
+        
+        // Reset to original
+        function resetToOriginal() {
+            if (!confirm('Are you sure you want to reset to the original AI-generated summary? This will discard all your edits.')) {
+                return;
+            }
+            
+            const editedSummary = document.getElementById('edited-summary');
+            editedSummary.value = originalSummary;
+            currentSummary = originalSummary;
+            hasUnsavedChanges = true;
+            
+            updateWordCount();
+            updateCharacterCount();
+            updateAutoSaveStatus('ready');
+            
+            showMessage('Reset to original summary. Remember to save your changes!', 'warning');
+        }
+        
+        // Auto-save functionality
+        function autoSave() {
+            if (!hasUnsavedChanges) return;
+            
+            const editedSummary = document.getElementById('edited-summary').value;
+            if (editedSummary.trim() === currentSummary.trim()) {
+                hasUnsavedChanges = false;
+                updateAutoSaveStatus('ready');
+                return;
+            }
+            
+            // In a real app, you might save to localStorage or send to server
+            localStorage.setItem('transcript_summary_draft', editedSummary);
+            updateAutoSaveStatus('saved');
+        }
+        
+        // Update auto-save status indicator
+        function updateAutoSaveStatus(status) {
+            const indicator = document.getElementById('auto-save-indicator');
+            const statusText = document.getElementById('status-text');
+            
+            indicator.className = 'auto-save-indicator';
+            
+            switch(status) {
+                case 'ready':
+                    indicator.style.background = '#28a745';
+                    break;
+                case 'saving':
+                    indicator.style.background = '#f39c12';
+                    break;
+                case 'saved':
+                    indicator.style.background = '#28a745';
+                    break;
+                case 'error':
+                    indicator.style.background = '#e74c3c';
+                    break;
+            }
+        }
+        
+        // Update word count
+        function updateWordCount() {
+            const text = document.getElementById('edited-summary').value || document.getElementById('summary-display').textContent;
+            const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+            document.getElementById('word-count').textContent = wordCount;
+        }
+        
+        // Update character count
+        function updateCharacterCount() {
+            const text = document.getElementById('edited-summary').value || document.getElementById('summary-display').textContent;
+            const charCount = text.length;
+            const charCountElement = document.getElementById('character-count');
+            
+            charCountElement.textContent = `Characters: ${charCount} / 5000`;
+            charCountElement.className = 'character-count';
+            
+            if (charCount > 4000) {
+                charCountElement.classList.add('warning');
+            }
+            if (charCount > 4800) {
+                charCountElement.classList.add('danger');
+            }
+        }
+        
+        // Email validation
+        function validateEmails(emailString) {
+            const emailValidation = document.getElementById('email-validation');
+            const emails = emailString.split(',').map(e => e.trim()).filter(e => e);
+            
+            if (emails.length === 0) {
+                emailValidation.style.display = 'none';
+                return;
+            }
+            
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            const invalidEmails = emails.filter(email => !emailPattern.test(email));
+            
+            if (invalidEmails.length > 0) {
+                emailValidation.style.display = 'block';
+                emailValidation.innerHTML = `<strong>⚠️ Invalid emails:</strong> ${invalidEmails.join(', ')}`;
+                emailValidation.style.background = '#fff3cd';
+                emailValidation.style.borderLeftColor = '#ffc107';
+            } else if (emails.length > 10) {
+                emailValidation.style.display = 'block';
+                emailValidation.innerHTML = '<strong>⚠️ Too many recipients:</strong> Maximum 10 email addresses allowed';
+                emailValidation.style.background = '#fff3cd';
+                emailValidation.style.borderLeftColor = '#ffc107';
+            } else {
+                emailValidation.style.display = 'block';
+                emailValidation.innerHTML = `<strong>✅ Valid emails:</strong> ${emails.length} recipient(s)`;
+                emailValidation.style.background = '#d4edda';
+                emailValidation.style.borderLeftColor = '#28a745';
+            }
+        }
+        
+        // Show message
+        function showMessage(message, type) {
+            const flashContainer = document.querySelector('.flash-messages') || createFlashContainer();
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flash-message flash-${type}`;
+            
+            const icon = type === 'error' ? '❌' : type === 'warning' ? '⚠️' : '✅';
+            messageDiv.innerHTML = `${icon} ${message}`;
+            
+            flashContainer.appendChild(messageDiv);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                messageDiv.remove();
+            }, 5000);
+        }
+        
+        // Create flash container if it doesn't exist
+        function createFlashContainer() {
+            const container = document.createElement('div');
+            container.className = 'flash-messages';
+            document.querySelector('.content').insertBefore(container, document.querySelector('.summary-section'));
+            return container;
+        }
+        
+        // Form submission handling
+        document.getElementById('email-form').addEventListener('submit', function(e) {
+            const sendBtn = document.getElementById('send-btn');
+            const originalText = sendBtn.innerHTML;
+            
+            sendBtn.innerHTML = '<span class="loading-spinner"></span>Sending...';
+            sendBtn.disabled = true;
+            
+            // Re-enable button after 5 seconds as fallback
+            setTimeout(() => {
+                sendBtn.innerHTML = originalText;
+                sendBtn.disabled = false;
+            }, 5000);
+        });
+        
+        // Warn before leaving with unsaved changes
+        window.addEventListener('beforeunload', function(e) {
+            if (hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = 'You have unsaved changes. Are you sure you want to leave?';
+                return e.returnValue;
+            }
+        });
+        
+        // Load draft from localStorage if available
+        window.addEventListener('load', function() {
+            const draft = localStorage.getItem('transcript_summary_draft');
+            if (draft && draft !== originalSummary) {
+                if (confirm('A draft of your edited summary was found. Would you like to restore it?')) {
+                    document.getElementById('edited-summary').value = draft;
+                    currentSummary = draft;
+                    hasUnsavedChanges = true;
+                    updateWordCount();
+                    updateCharacterCount();
+                } else {
+                    localStorage.removeItem('transcript_summary_draft');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
